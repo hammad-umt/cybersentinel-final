@@ -107,7 +107,7 @@ class Settings(BaseSettings):
 
     # ── AI Copilot ────────────────────────────────────────────────────────────
     GROQ_API_KEY: str | None = None
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "qwen/qwen3.8-27b"
     GROQ_MAX_TOKENS: int = 2048
     GROQ_TEMPERATURE: float = 0.1
     GROQ_REQUEST_TIMEOUT_SECONDS: float = 20.0

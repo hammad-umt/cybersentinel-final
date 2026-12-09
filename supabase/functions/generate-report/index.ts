@@ -47,7 +47,7 @@ serve(async (req) => {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            model: "llama3-8b-8192",
+            model: "qwen/qwen3.8-27b",
             messages: messages,
             temperature: 0.3,
             max_tokens: 1500

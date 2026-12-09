@@ -217,7 +217,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: AppTheme.spacing24),
                     OutlinedButton.icon(
                       onPressed: auth.isLoading ? null : _handleGoogleSignIn,
-                      icon: const Icon(LucideIcons.chrome,
+                      icon: const Icon(LucideIcons.globe,
                           size: 18), // fallback for Google icon
                       label: const Text('Continue with Google'),
                       style: OutlinedButton.styleFrom(

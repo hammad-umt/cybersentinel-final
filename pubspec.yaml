@@ -20,7 +20,7 @@ dependencies:
   fl_chart: ^0.66.0
   
   # Icons
-  lucide_icons_flutter: ^1.0.0
+  lucide_icons_flutter: 4.0.5
   
   # Fonts
   google_fonts: ^6.1.0

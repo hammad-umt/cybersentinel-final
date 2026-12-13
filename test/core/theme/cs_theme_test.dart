@@ -20,22 +20,18 @@ void main() {
       final theme = darkTheme();
       expect(theme.brightness, Brightness.dark);
       expect(theme.extension<CsColors>(), isNotNull);
-      // The Material scaffold stays on the legacy navy so unmigrated screens
-      // are untouched; the migrated shell paints the token colour itself.
+      // The scaffold and semantic token share the same dark surface.
       expect(theme.scaffoldBackgroundColor, AppTheme.bgPrimary);
       expect(colorsIn(theme).backgroundPrimary, const Color(0xFF0D1117));
-      expect(
-        colorsIn(theme).backgroundPrimary,
-        isNot(theme.scaffoldBackgroundColor),
-      );
+      expect(colorsIn(theme).backgroundPrimary, theme.scaffoldBackgroundColor);
     });
 
     test('light theme builds and registers semantic tokens', () {
       final theme = lightTheme();
       expect(theme.brightness, Brightness.light);
       expect(theme.extension<CsColors>(), isNotNull);
-      // The scaffold is pinned to the legacy white, NOT to the token's
-      // 0xFFF6F7F9. Every screen still hardcodes dark AppTheme colours, so
+      // The scaffold is pinned to legacy white, not to the token's soft gray.
+      // Every screen still hardcodes dark AppTheme colours, so
       // driving the Material layer from the tokens would restyle unmigrated
       // screens — that is the regression this phase is not allowed to cause.
       // The token stays available through the extension for new components.

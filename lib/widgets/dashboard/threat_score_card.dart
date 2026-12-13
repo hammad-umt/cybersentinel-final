@@ -39,13 +39,10 @@ class ThreatScoreCard extends StatelessWidget {
                     ? state.label
                     : 'Monitoring active — analysis pending';
 
-        final description = hasScore
-            ? showCurrentSession
-                ? _riskDescription(displayScore)
-                : '${_riskDescription(displayScore)} — Last completed session'
-            : '';
+        final description = hasScore ? _riskDescription(displayScore) : '';
 
         return AppCard(
+          dense: true,
           icon: LucideIcons.shield,
           iconColor: accent,
           title: 'Risk Level',
@@ -72,29 +69,20 @@ class ThreatScoreCard extends StatelessWidget {
                 colors: colors,
               ),
               const SizedBox(height: CsSpacing.sm),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              Wrap(
+                spacing: CsSpacing.sm,
+                runSpacing: CsSpacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Flexible(
-                    fit: FlexFit.loose,
-                    child: Text(
-                      statusLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style:
-                          text.bodySmall.copyWith(color: colors.textTertiary),
-                    ),
+                  Text(
+                    statusLabel,
+                    style: text.bodySmall.copyWith(color: colors.textTertiary),
                   ),
-                  const SizedBox(width: CsSpacing.sm),
-                  Expanded(
-                    child: Text(
+                  if (description.isNotEmpty)
+                    Text(
                       description,
-                      textAlign: TextAlign.right,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: text.labelMedium.copyWith(color: accent),
                     ),
-                  ),
                 ],
               ),
             ],
@@ -127,7 +115,7 @@ class _ScoreBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: CsRadius.smallBorder,
       child: Container(
-        height: 8,
+        height: 6,
         color: colors.backgroundTertiary,
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(

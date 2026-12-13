@@ -2,21 +2,17 @@ import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
 import 'cs_colors.dart';
+import 'cs_layout.dart';
 import 'cs_typography.dart';
 
 /// Assembles the CyberSentinel [ThemeData] for both brightnesses.
 ///
-/// This class deliberately does **not** configure Material component themes.
-/// Roughly a thousand unmigrated call sites render against Material's own
-/// defaults, and `Card`, `Divider`, `Icon`, `TextField` and the four button
-/// types all fall through to them. Overriding any component theme here silently
-/// restyles screens that have not been migrated — icons shrink, dividers
-/// collapse, pills become rounded rectangles.
+/// Material component themes stay unchanged except for input fields, which use
+/// the shared semantic surface, border and focus colours across screens.
 ///
 /// Semantic styling therefore lives in the [CsColors] extension and is opt-in
-/// per widget: a component that wants the design system reads
-/// `CsColors.of(context)` and styles itself. Component themes are introduced
-/// only as screens are migrated, at which point there is nothing left to break.
+/// per widget for other components: a component that wants the design system
+/// reads `CsColors.of(context)` and styles itself.
 ///
 /// Font loading is not done here. `app.dart` supplies the Inter [TextTheme] so
 /// that the design system stays free of asynchronous font work and can be
@@ -60,6 +56,38 @@ class CsTheme {
       scaffoldBackgroundColor: isDark ? AppTheme.bgPrimary : Colors.white,
       textTheme: textTheme ??
           (isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colors.backgroundPrimary,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: CsSpacing.lg,
+          vertical: CsSpacing.md,
+        ),
+        hintStyle: textTheme?.bodySmall?.copyWith(color: colors.textTertiary),
+        labelStyle: textTheme?.bodySmall?.copyWith(color: colors.textSecondary),
+        prefixIconColor: colors.textTertiary,
+        suffixIconColor: colors.textTertiary,
+        border: OutlineInputBorder(
+          borderRadius: CsRadius.mediumBorder,
+          borderSide: BorderSide(color: colors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: CsRadius.mediumBorder,
+          borderSide: BorderSide(color: colors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: CsRadius.mediumBorder,
+          borderSide: BorderSide(color: colors.focusRing, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: CsRadius.mediumBorder,
+          borderSide: BorderSide(color: colors.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: CsRadius.mediumBorder,
+          borderSide: BorderSide(color: colors.error, width: 1.5),
+        ),
+      ),
       extensions: <ThemeExtension<dynamic>>[colors],
     );
   }

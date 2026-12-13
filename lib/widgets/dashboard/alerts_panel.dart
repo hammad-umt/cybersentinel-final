@@ -26,7 +26,7 @@ class AlertsPanel extends StatelessWidget {
           iconColor: colors.primary,
           title: 'Recent Alerts',
           child: SizedBox(
-            height: 450,
+            height: 300,
             child: alerts.isEmpty
                 ? const EmptyState(
                     icon: LucideIcons.shieldOff,
@@ -37,9 +37,11 @@ class AlertsPanel extends StatelessWidget {
                 : ListView.builder(
                     shrinkWrap: true,
                     physics: const BouncingScrollPhysics(),
-                    itemCount:
-                        alerts.length > _maxVisible ? _maxVisible : alerts.length,
-                    itemBuilder: (context, index) => _AlertCard(alert: alerts[index]),
+                    itemCount: alerts.length > _maxVisible
+                        ? _maxVisible
+                        : alerts.length,
+                    itemBuilder: (context, index) =>
+                        _AlertCard(alert: alerts[index]),
                   ),
           ),
         );

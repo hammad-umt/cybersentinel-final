@@ -56,8 +56,7 @@ class DashboardScreen extends StatelessWidget {
             active ? 'Current Session Captured' : 'Last Session Captured';
         final analyzedLabel =
             active ? 'Current Session Analyzed' : 'Last Session Analyzed';
-        final fourthLabel =
-            active ? 'Pending Analysis' : 'Last Session Analysis Completion';
+        final fourthLabel = active ? 'Pending Analysis' : 'Analysis Completion';
 
         // Null, not the string 'N/A': a session that captured nothing has no
         // completion rate, and MetricCard renders that muted rather than in the
@@ -101,15 +100,17 @@ class DashboardScreen extends StatelessWidget {
           );
         }
 
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Expanded(child: ThreatScoreCard()),
-            for (final card in cards) ...[
-              const SizedBox(width: CsSpacing.xl),
-              Expanded(child: card),
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Expanded(child: ThreatScoreCard()),
+              for (final card in cards) ...[
+                const SizedBox(width: CsSpacing.xl),
+                Expanded(child: card),
+              ],
             ],
-          ],
+          ),
         );
       },
     );

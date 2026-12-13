@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
+import '../../core/theme/app_theme.dart';
 
 class Message {
   final String id;
@@ -183,20 +184,20 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF1A1F2E), Color(0xFF0F1420)],
+                colors: [AppTheme.bgSecondary, AppTheme.bgPrimary],
               ),
               borderRadius: BorderRadius.circular(28),
               border: Border.all(
                 color: _isOpen
-                    ? const Color(0xFF2A2F3E)
-                    : const Color(0xFF06B6D4).withOpacity(0.3),
+                    ? AppTheme.borderSecondary
+                    : AppTheme.primary.withOpacity(0.3),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
                   color: _isOpen
                       ? Colors.black.withOpacity(0.5)
-                      : const Color(0xFF06B6D4).withOpacity(0.2),
+                      : AppTheme.primary.withOpacity(0.2),
                   blurRadius: 12,
                   spreadRadius: 0,
                 ),
@@ -213,7 +214,7 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                   key: ValueKey(_isOpen),
                   color: _isOpen
                       ? const Color(0xFFD1D5DB)
-                      : const Color(0xFF06B6D4),
+                      : AppTheme.primary,
                   size: 24,
                 ),
               ),
@@ -236,8 +237,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                   width: 384,
                   height: 600,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F1420),
-                    border: Border.all(color: const Color(0xFF1A1F2E)),
+                    color: AppTheme.bgPrimary,
+                    border: Border.all(color: AppTheme.bgSecondary),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
@@ -263,14 +264,14 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            Color(0xFF1A1F2E),
-            Color(0xFF1E2938),
-            Color(0xFF1A1F2E),
+            AppTheme.bgSecondary,
+            AppTheme.bgSecondary,
+            AppTheme.bgSecondary,
           ],
         ),
         border: Border(
           bottom: BorderSide(
-            color: const Color(0xFF06B6D4).withOpacity(0.2),
+              color: AppTheme.primary.withOpacity(0.2),
             width: 1,
           ),
         ),
@@ -289,19 +290,19 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF06B6D4).withOpacity(0.2),
+                  AppTheme.primary.withOpacity(0.2),
                   const Color(0xFF2563EB).withOpacity(0.2),
                 ],
               ),
               border: Border.all(
-                color: const Color(0xFF06B6D4).withOpacity(0.3),
+                color: AppTheme.primary.withOpacity(0.3),
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(20),
             ),
             child: const Icon(
               LucideIcons.bot,
-              color: Color(0xFF06B6D4),
+              color: AppTheme.primary,
               size: 24,
             ),
           ),
@@ -321,7 +322,7 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                 Text(
                   'Security Assistant',
                   style: TextStyle(
-                    color: Color(0xFF9CA3AF),
+                    color: AppTheme.textSecondary,
                     fontSize: 12,
                   ),
                 ),
@@ -370,8 +371,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: const BoxDecoration(
-        color: Color(0xFF0A0E1A),
-        border: Border(top: BorderSide(color: Color(0xFF1A1F2E))),
+        color: AppTheme.bgPrimary,
+        border: Border(top: BorderSide(color: AppTheme.bgSecondary)),
       ),
       child: Column(
         children: [
@@ -384,22 +385,22 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                   decoration: InputDecoration(
                     hintText: 'Type your message...',
                     hintStyle: const TextStyle(
-                      color: Color(0xFF6B7280),
+                      color: AppTheme.textTertiary,
                       fontSize: 14,
                     ),
                     filled: true,
-                    fillColor: const Color(0xFF1A1F2E),
+                    fillColor: AppTheme.bgSecondary,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFF2A2F3E)),
+                      borderSide: BorderSide(color: AppTheme.borderSecondary),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFF2A2F3E)),
+                      borderSide: BorderSide(color: AppTheme.borderSecondary),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFF06B6D4)),
+                      borderSide: BorderSide(color: AppTheme.primary),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -419,8 +420,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            Color(0xFF0891B2),
-                            Color(0xFF0E7490),
+                            AppTheme.primary,
+                            AppTheme.secondary,
                           ],
                         )
                       : const LinearGradient(
@@ -433,8 +434,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                         ),
                   border: Border.all(
                     color: _hasText
-                        ? const Color(0xFF06B6D4).withOpacity(0.3)
-                        : const Color(0xFF4B5563),
+                        ? AppTheme.primary.withOpacity(0.3)
+                        : AppTheme.borderSecondary,
                     width: 1,
                   ),
                   borderRadius: BorderRadius.circular(8),
@@ -454,7 +455,7 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
           const Text(
             'AI-powered security assistant',
             style: TextStyle(
-              color: Color(0xFF6B7280),
+              color: AppTheme.textTertiary,
               fontSize: 12,
             ),
           ),
@@ -517,14 +518,14 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                         ? const LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [Color(0xFF0891B2), Color(0xFF0E7490)],
+                            colors: [AppTheme.primary, AppTheme.secondary],
                           )
                         : null,
-                    color: isUser ? null : const Color(0xFF1A1F2E),
+                    color: isUser ? null : AppTheme.bgSecondary,
                     border: Border.all(
                       color: isUser
-                          ? const Color(0xFF06B6D4).withOpacity(0.3)
-                          : const Color(0xFF2A2F3E),
+                          ? AppTheme.primary.withOpacity(0.3)
+                          : AppTheme.borderSecondary,
                       width: 1,
                     ),
                     borderRadius: BorderRadius.only(
@@ -547,7 +548,7 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                   child: Text(
                     _formatTime(message.timestamp),
                     style: const TextStyle(
-                      color: Color(0xFF6B7280),
+                      color: AppTheme.textTertiary,
                       fontSize: 11,
                     ),
                   ),
@@ -565,19 +566,19 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    const Color(0xFF06B6D4).withOpacity(0.1),
+                    AppTheme.primary.withOpacity(0.1),
                     const Color(0xFF2563EB).withOpacity(0.1),
                   ],
                 ),
                 border: Border.all(
-                  color: const Color(0xFF06B6D4).withOpacity(0.3),
+                  color: AppTheme.primary.withOpacity(0.3),
                   width: 1,
                 ),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: const Icon(
                 LucideIcons.user,
-                color: Color(0xFF06B6D4),
+                color: AppTheme.primary,
                 size: 16,
               ),
             ),
@@ -622,9 +623,9 @@ class _ChatbotWidgetState extends State<ChatbotWidget>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFF1A1F2E),
+              color: AppTheme.bgSecondary,
               border: Border.all(
-                color: const Color(0xFF2A2F3E),
+                color: AppTheme.borderSecondary,
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(16),

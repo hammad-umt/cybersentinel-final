@@ -76,6 +76,7 @@ class CaptureCapabilityResult {
 
   final bool npcapDetected;
   final String? npcapVersion;
+  final bool npcapAdminOnly;
   final bool chmodbpfDetected;
   final bool bpfDevicesDetected;
 
@@ -104,6 +105,7 @@ class CaptureCapabilityResult {
     this.dumpcapVersion,
     required this.npcapDetected,
     this.npcapVersion,
+    this.npcapAdminOnly = false,
     required this.chmodbpfDetected,
     required this.bpfDevicesDetected,
     required this.interfaces,
@@ -131,6 +133,7 @@ class CaptureCapabilityResult {
       dumpcapVersion: json['dumpcap_version'] as String?,
       npcapDetected: json['npcap_detected'] as bool? ?? false,
       npcapVersion: json['npcap_version'] as String?,
+      npcapAdminOnly: json['npcap_admin_only'] as bool? ?? false,
       chmodbpfDetected: json['chmodbpf_detected'] as bool? ?? false,
       bpfDevicesDetected: json['bpf_devices_detected'] as bool? ?? false,
       interfaces: (json['interfaces'] as List?)

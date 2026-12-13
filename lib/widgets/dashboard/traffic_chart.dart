@@ -33,8 +33,8 @@ class TrafficChart extends StatelessWidget {
 
         final normal = _TrafficSeries(
             'Normal', colors.severityNormal, (point) => point.normal);
-        final suspicious = _TrafficSeries(
-            'Suspicious', colors.severitySuspicious, (point) => point.suspicious);
+        final suspicious = _TrafficSeries('Suspicious',
+            colors.severitySuspicious, (point) => point.suspicious);
         final malicious = _TrafficSeries(
             'Malicious', colors.severityMalicious, (point) => point.malicious);
         final pending = _TrafficSeries(
@@ -88,7 +88,8 @@ class TrafficChart extends StatelessWidget {
                       runSpacing: CsSpacing.sm,
                       children: [
                         for (final series in legend)
-                          _LegendItem(series: series, text: text, colors: colors),
+                          _LegendItem(
+                              series: series, text: text, colors: colors),
                       ],
                     ),
                   ),
@@ -124,7 +125,7 @@ class TrafficChart extends StatelessWidget {
                 ),
               const SizedBox(height: CsSpacing.xl),
               SizedBox(
-                height: 350,
+                height: 280,
                 child: _buildPlot(
                   provider: provider,
                   showCurrentSession: showCurrentSession,
@@ -197,8 +198,10 @@ class TrafficChart extends StatelessWidget {
         ),
         titlesData: FlTitlesData(
           show: true,
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          rightTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,

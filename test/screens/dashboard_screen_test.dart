@@ -94,7 +94,8 @@ void main() {
     await tester.pump();
   }
 
-  for (final entry in {'dark': CsTheme.dark(), 'light': CsTheme.light()}.entries) {
+  for (final entry
+      in {'dark': CsTheme.dark(), 'light': CsTheme.light()}.entries) {
     group('Dashboard in the ${entry.key} theme', () {
       testWidgets('renders every panel without throwing', (tester) async {
         await pump(tester, entry.value, _idle());
@@ -172,10 +173,7 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.text('82 / 100'), findsOneWidget);
         expect(find.text('Last Session Threat Score'), findsOneWidget);
-        expect(
-          find.text('High Risk Detected — Last completed session'),
-          findsOneWidget,
-        );
+        expect(find.text('High Risk Detected'), findsOneWidget);
         expect(find.text('Critical'), findsWidgets);
 
         // 900 of 1080 classified normal.

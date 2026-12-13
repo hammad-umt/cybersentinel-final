@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import '../models/capture_capability.dart';
 import '../core/api/clients/local_agent_client.dart';
+import '../services/capture_tools_installer.dart' as capture_runtime;
+import '../services/websocket_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CaptureCapabilityProvider extends ChangeNotifier {
@@ -16,6 +18,7 @@ class CaptureCapabilityProvider extends ChangeNotifier {
   static const _setupCompletedKey = 'capture_setup_completed';
   static const _selectedInterfaceKey = 'capture_selected_interface';
   static const _consentGrantedKey = 'capture_consent_granted';
+  static const _captureConsentKey = 'capture_consent_given';
 
   CaptureCapabilityResult? get capabilityResult => _capabilityResult;
   bool get isLoading => _isLoading;
@@ -47,14 +50,28 @@ class CaptureCapabilityProvider extends ChangeNotifier {
     _setupCompleted = preferences.getBool(_setupCompletedKey) ?? false;
     _selectedInterfaceId = preferences.getString(_selectedInterfaceKey);
     _consentGranted = preferences.getBool(_consentGrantedKey) ?? false;
-    _consentGiven = _consentGranted;
+    _consentGiven =
+        preferences.getBool(_captureConsentKey) ?? _consentGranted;
     _setupPreferenceLoaded = true;
     await fetchCapabilities();
+
+    final result = _capabilityResult;
+    if (_setupCompleted &&
+        _consentGranted &&
+        result != null &&
+        result.platform == CapturePlatform.windows &&
+        _selectedInterfaceId != null &&
+        !result.captureSupported &&
+        result.interfaces.any((iface) => iface.id == _selectedInterfaceId)) {
+      await runProbe(_selectedInterfaceId!);
+    }
   }
 
-  void setConsentGiven(bool value) {
+  Future<void> setConsentGiven(bool value) async {
     _consentGiven = value;
     notifyListeners();
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setBool(_captureConsentKey, value);
   }
 
   Future<void> fetchCapabilities() async {
@@ -87,6 +104,69 @@ class CaptureCapabilityProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<bool> requestCapturePermission() async {
+    if (!_consentGiven) {
+      _error = 'Authorize network capture before requesting system permission.';
+      notifyListeners();
+      return false;
+    }
+
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+    String? interfaceId;
+    try {
+      final response = await LocalAgentClient.requestCapturePermission(
+        consentGiven: _consentGiven,
+        parentPid: capture_runtime.currentProcessId(),
+      );
+      if (response['error'] == true) {
+        throw StateError(response['message']?.toString() ??
+            'Windows permission request failed.');
+      }
+
+      final elevatedBaseUrl = response['base_url'] as String?;
+      if (elevatedBaseUrl == null || elevatedBaseUrl.isEmpty) {
+        throw StateError('Windows did not start the elevated capture service.');
+      }
+      LocalAgentClient.setBaseUrl(elevatedBaseUrl);
+      WebSocketService().disconnect();
+      WebSocketService().connect();
+
+      final data = await LocalAgentClient.refreshCapabilities();
+      if (data['error'] == true) {
+        throw StateError(data['message']?.toString() ??
+            'Could not refresh capture permissions.');
+      }
+      _capabilityResult = CaptureCapabilityResult.fromJson(data);
+      interfaceId = _capabilityResult?.recommendedInterface;
+      if (interfaceId == null && _capabilityResult != null) {
+        for (final iface in _capabilityResult!.interfaces) {
+          if (!iface.isLoopback) {
+            interfaceId = iface.id;
+            break;
+          }
+        }
+        interfaceId ??= _capabilityResult!.interfaces.isEmpty
+            ? null
+            : _capabilityResult!.interfaces.first.id;
+      }
+    } catch (error) {
+      _error = 'Could not request capture permission: $error';
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+
+    if (interfaceId == null) {
+      _error = 'Windows granted access, but no capture interface was found.';
+      notifyListeners();
+      return false;
+    }
+    return runProbe(interfaceId);
   }
 
   Future<bool> runProbe(String interfaceId) async {
@@ -136,6 +216,7 @@ class CaptureCapabilityProvider extends ChangeNotifier {
     final preferences = await SharedPreferences.getInstance();
     await preferences.remove(_setupCompletedKey);
     await preferences.remove(_consentGrantedKey);
+    await preferences.remove(_captureConsentKey);
     await preferences.remove(_selectedInterfaceKey);
     notifyListeners();
   }

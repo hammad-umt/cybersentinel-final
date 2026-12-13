@@ -55,7 +55,7 @@ class MockCaptureCapabilityProvider extends ChangeNotifier
   bool get hasListeners => super.hasListeners;
 
   @override
-  void setConsentGiven(bool value) {}
+  Future<void> setConsentGiven(bool value) async {}
 
   @override
   Future<void> fetchCapabilities() async {}
@@ -65,6 +65,9 @@ class MockCaptureCapabilityProvider extends ChangeNotifier
 
   @override
   Future<bool> executeRemediation() async => true;
+
+  @override
+  Future<bool> requestCapturePermission() async => true;
 
   @override
   Future<bool> runProbe(String interfaceId) async => true;

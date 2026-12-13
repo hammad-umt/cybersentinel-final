@@ -70,6 +70,17 @@ class LocalAgentClient {
         body: {'interface_id': interfaceId});
   }
 
+  static Future<Map<String, dynamic>> requestCapturePermission({
+    required bool consentGiven,
+    required int parentPid,
+  }) async {
+    return await _post(
+      '/api/v1/capture/permissions/request',
+      body: {'consent_given': consentGiven, 'parent_pid': parentPid},
+      timeout: const Duration(minutes: 3),
+    );
+  }
+
   static Future<Map<String, dynamic>> executeRemediation() async {
     return await _post('/api/v1/capture/remediation/status');
   }

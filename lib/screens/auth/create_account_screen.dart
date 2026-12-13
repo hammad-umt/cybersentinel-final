@@ -138,9 +138,17 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
                   TextFormField(
                     controller: _nameController,
+                    style: const TextStyle(color: AppTheme.textPrimary),
                     decoration: InputDecoration(
                       labelText: 'Full Name (Optional)',
-                      prefixIcon: const Icon(LucideIcons.user, size: 18),
+                      labelStyle:
+                          const TextStyle(color: AppTheme.textSecondary),
+                      floatingLabelStyle:
+                          const TextStyle(color: AppTheme.primary),
+                      prefixIcon: const Icon(LucideIcons.user,
+                          size: 18, color: AppTheme.textSecondary),
+                      filled: true,
+                      fillColor: AppTheme.bgPrimary,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                         borderSide:
@@ -150,6 +158,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                         borderSide:
                             const BorderSide(color: AppTheme.borderPrimary),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                        borderSide: const BorderSide(
+                            color: AppTheme.primary, width: 2),
                       ),
                     ),
                     keyboardType: TextInputType.name,
@@ -157,9 +170,17 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   const SizedBox(height: AppTheme.spacing16),
                   TextFormField(
                     controller: _emailController,
+                    style: const TextStyle(color: AppTheme.textPrimary),
                     decoration: InputDecoration(
                       labelText: 'Email',
-                      prefixIcon: const Icon(LucideIcons.mail, size: 18),
+                      labelStyle:
+                          const TextStyle(color: AppTheme.textSecondary),
+                      floatingLabelStyle:
+                          const TextStyle(color: AppTheme.primary),
+                      prefixIcon: const Icon(LucideIcons.mail,
+                          size: 18, color: AppTheme.textSecondary),
+                      filled: true,
+                      fillColor: AppTheme.bgPrimary,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                         borderSide:
@@ -169,6 +190,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                         borderSide:
                             const BorderSide(color: AppTheme.borderPrimary),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                        borderSide: const BorderSide(
+                            color: AppTheme.primary, width: 2),
                       ),
                     ),
                     keyboardType: TextInputType.emailAddress,
@@ -178,9 +204,17 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   const SizedBox(height: AppTheme.spacing16),
                   TextFormField(
                     controller: _passwordController,
+                    style: const TextStyle(color: AppTheme.textPrimary),
                     decoration: InputDecoration(
                       labelText: 'Password',
-                      prefixIcon: const Icon(LucideIcons.lock, size: 18),
+                      labelStyle:
+                          const TextStyle(color: AppTheme.textSecondary),
+                      floatingLabelStyle:
+                          const TextStyle(color: AppTheme.primary),
+                      prefixIcon: const Icon(LucideIcons.lock,
+                          size: 18, color: AppTheme.textSecondary),
+                      filled: true,
+                      fillColor: AppTheme.bgPrimary,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                         borderSide:
@@ -190,6 +224,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                         borderSide:
                             const BorderSide(color: AppTheme.borderPrimary),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                        borderSide: const BorderSide(
+                            color: AppTheme.primary, width: 2),
                       ),
                     ),
                     obscureText: true,

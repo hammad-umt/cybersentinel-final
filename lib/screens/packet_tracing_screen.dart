@@ -56,6 +56,7 @@ class _PacketTracingScreenState extends State<PacketTracingScreen> {
         }
 
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _buildControlBar(context, provider, capabilityProvider),
             if (provider.captureError != null) ...[
@@ -87,7 +88,6 @@ class _PacketTracingScreenState extends State<PacketTracingScreen> {
 
   Widget _buildErrorBanner(String message, {required String label}) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppTheme.spacing24),
       padding: const EdgeInsets.all(AppTheme.spacing16),
       decoration: BoxDecoration(
         color: AppTheme.error.withOpacity(0.12),
@@ -291,7 +291,7 @@ class _PacketTracingScreenState extends State<PacketTracingScreen> {
     if (selectedId == null || result == null) return 'Interface unavailable';
     for (final item in result.interfaces) {
       if (item.id == selectedId) {
-        return 'Interface: ${item.displayName} · ${item.id}';
+        return 'Interface: ${item.displayName}';
       }
     }
     return 'Interface: $selectedId';

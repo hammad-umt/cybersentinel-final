@@ -17,6 +17,7 @@ class IPAnalysisScreen extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 800),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _buildSearchSection(context, provider),
                   if (provider.errorMessage != null) ...[
@@ -40,7 +41,7 @@ class IPAnalysisScreen extends StatelessWidget {
   Widget _buildSearchSection(
       BuildContext context, ThreatIntelProvider provider) {
     return Container(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppTheme.bgSecondary,
         border: Border.all(color: AppTheme.borderPrimary),
@@ -61,15 +62,13 @@ class IPAnalysisScreen extends StatelessWidget {
 
           // ── IP Input ──
           TextField(
+            style: const TextStyle(
+              color: AppTheme.textPrimary,
+              fontSize: 14,
+            ),
             decoration: InputDecoration(
               hintText: 'Enter an IP address...',
               prefixIcon: const Icon(LucideIcons.globe, size: 20),
-              filled: true,
-              fillColor: AppTheme.borderPrimary,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppTheme.borderSecondary),
-              ),
             ),
             onChanged: provider.setSearchQuery,
             onSubmitted: (_) => _handleSearch(context, provider),
@@ -84,15 +83,15 @@ class IPAnalysisScreen extends StatelessWidget {
               onPressed: provider.isLoading
                   ? null
                   : () => _handleSearch(context, provider),
-              icon: const Icon(LucideIcons.search, size: 24),
+              icon: const Icon(LucideIcons.search, size: 20),
               label: Text(
                 provider.isLoading ? 'Looking up...' : 'Lookup IP',
-                style: const TextStyle(fontSize: 18),
+                style: const TextStyle(fontSize: 16),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primary,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 13),
               ),
             ),
           ),
@@ -167,6 +166,7 @@ class IPAnalysisScreen extends StatelessWidget {
     }
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _buildOverallScore(response),
         const SizedBox(height: 24),

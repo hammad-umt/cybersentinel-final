@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/theme/cs_colors.dart';
 import '../models/firewall_action_model.dart';
 import '../models/firewall_log.dart';
 import '../providers/firewall_actions_provider.dart';
@@ -52,13 +53,13 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Column(
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Firewall Log Analysis',
                   style: TextStyle(
-                    color: AppTheme.textPrimary,
+                    color: _textPrimary,
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                   ),
@@ -66,7 +67,7 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
                 SizedBox(height: 4),
                 Text(
                   'Analyze supported operating-system firewall logs locally.',
-                  style: TextStyle(color: AppTheme.textSecondary),
+                  style: TextStyle(color: _textSecondary),
                 ),
               ],
             ),
@@ -75,7 +76,7 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
                 key: const Key('select-firewall-file'),
                 onPressed: logs.isLoading ? null : () => _selectFile(logs),
                 icon: const Icon(LucideIcons.fileUp, size: 17),
-                label: const Text('Select log file'),
+                label: Text('Select log file'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primary,
                   foregroundColor: Colors.white,
@@ -137,6 +138,23 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
               label: Text('Recorded SOC Actions')),
         ],
         selected: {_selectedTab},
+        style: ButtonStyle(
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            final colors = CsColors.of(context);
+            return states.contains(WidgetState.selected)
+                ? colors.primaryForeground
+                : colors.textSecondary;
+          }),
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            final colors = CsColors.of(context);
+            return states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.surface;
+          }),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: CsColors.of(context).border),
+          ),
+        ),
         onSelectionChanged: (selection) =>
             setState(() => _selectedTab = selection.first),
       ),
@@ -198,8 +216,8 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
                       Text(
                         provider.filename ?? 'Selected log',
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: AppTheme.textPrimary,
+                        style: TextStyle(
+                            color: _textPrimary,
                             fontWeight: FontWeight.w600),
                       ),
                       Text(
@@ -208,7 +226,7 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
                                 ? 'Uploading securely…'
                                 : 'Analyzing locally…'
                             : 'Ready for read-only analysis',
-                        style: const TextStyle(color: AppTheme.textSecondary),
+                        style: TextStyle(color: _textSecondary),
                       ),
                     ],
                   ),
@@ -223,14 +241,14 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
                 OutlinedButton(
                   key: const Key('cancel-firewall-analysis'),
                   onPressed: provider.cancel,
-                  child: const Text('Cancel'),
+                  child: Text('Cancel'),
                 )
               else
                 ElevatedButton.icon(
                   key: const Key('analyze-firewall-file'),
                   onPressed: provider.canAnalyze ? provider.analyze : null,
                   icon: const Icon(LucideIcons.search, size: 16),
-                  label: const Text('Analyze'),
+                  label: Text('Analyze'),
                 ),
               if (busy)
                 const Padding(
@@ -267,7 +285,7 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
           const SizedBox(width: AppTheme.spacing8),
           Expanded(
               child: Text(provider.message!,
-                  style: const TextStyle(color: AppTheme.textPrimary))),
+                  style: TextStyle(color: _textPrimary))),
         ],
       ),
     );
@@ -280,8 +298,8 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
       children: [
         Text(
           'Detected format: ${_formatLabel(summary.detectedFormat)}',
-          style: const TextStyle(
-              color: AppTheme.textPrimary,
+          style: TextStyle(
+              color: _textPrimary,
               fontSize: 17,
               fontWeight: FontWeight.w700),
         ),
@@ -350,11 +368,11 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(color: AppTheme.textSecondary)),
+            Text(label, style: TextStyle(color: _textSecondary)),
             const SizedBox(height: 4),
             Text('$value',
-                style: const TextStyle(
-                    color: AppTheme.textPrimary,
+                style: TextStyle(
+                    color: _textPrimary,
                     fontSize: 20,
                     fontWeight: FontWeight.w700)),
           ],
@@ -369,18 +387,18 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title,
-                style: const TextStyle(
-                    color: AppTheme.textPrimary, fontWeight: FontWeight.w600)),
+                style: TextStyle(
+                    color: _textPrimary, fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             if (rows.isEmpty)
-              const Text('No data available',
-                  style: TextStyle(color: AppTheme.textSecondary))
+              Text('No data available',
+                  style: TextStyle(color: _textSecondary))
             else
               ...rows.take(5).map((row) => Padding(
                     padding: const EdgeInsets.only(bottom: 3),
                     child: Text(row,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: AppTheme.textSecondary)),
+                        style: TextStyle(color: _textSecondary)),
                   )),
           ],
         ),
@@ -425,7 +443,7 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
           TextButton.icon(
             onPressed: provider.clearFilters,
             icon: const Icon(LucideIcons.x, size: 15),
-            label: const Text('Clear filters'),
+            label: Text('Clear filters'),
           ),
         ],
       ),
@@ -495,16 +513,16 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
             padding: const EdgeInsets.all(AppTheme.spacing12),
             child: Text(
               '${events.length} visible event${events.length == 1 ? '' : 's'}',
-              style: const TextStyle(
-                  color: AppTheme.textPrimary, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                  color: _textPrimary, fontWeight: FontWeight.w600),
             ),
           ),
           if (events.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(AppTheme.spacing32),
               child: Center(
                   child: Text('No events match the current filters.',
-                      style: TextStyle(color: AppTheme.textSecondary))),
+                      style: TextStyle(color: _textSecondary))),
             )
           else
             SingleChildScrollView(
@@ -550,16 +568,16 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
       padding: const EdgeInsets.all(AppTheme.spacing16),
       decoration: _panelDecoration(),
       child: event == null
-          ? const Center(
+          ? Center(
               child: Text('Select an event to view normalized details.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: AppTheme.textSecondary)))
+                  style: TextStyle(color: _textSecondary)))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Event details',
+                Text('Event details',
                     style: TextStyle(
-                        color: AppTheme.textPrimary,
+                        color: _textPrimary,
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: AppTheme.spacing12),
@@ -599,11 +617,11 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
             SizedBox(
               width: 105,
               child: Text(label,
-                  style: const TextStyle(color: AppTheme.textSecondary)),
+                  style: TextStyle(color: _textSecondary)),
             ),
             Expanded(
                 child: Text(value,
-                    style: const TextStyle(color: AppTheme.textPrimary))),
+                    style: TextStyle(color: _textPrimary))),
           ],
         ),
       );
@@ -655,12 +673,12 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
         decoration: _panelDecoration(),
         child: Column(
           children: [
-            Icon(icon, size: 42, color: AppTheme.textTertiary),
+            Icon(icon, size: 42, color: _textTertiary),
             const SizedBox(height: AppTheme.spacing12),
             Text(title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                    color: AppTheme.textPrimary,
+                style: TextStyle(
+                    color: _textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
@@ -668,17 +686,21 @@ class _FirewallLogsScreenState extends State<FirewallLogsScreen> {
               constraints: const BoxConstraints(maxWidth: 560),
               child: Text(subtitle,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppTheme.textSecondary)),
+                  style: TextStyle(color: _textSecondary)),
             ),
           ],
         ),
       );
 
   BoxDecoration _panelDecoration() => BoxDecoration(
-        color: AppTheme.bgSecondary,
-        border: Border.all(color: AppTheme.borderPrimary),
+        color: CsColors.of(context).surface,
+        border: Border.all(color: CsColors.of(context).border),
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
       );
+
+  Color get _textPrimary => CsColors.of(context).textPrimary;
+  Color get _textSecondary => CsColors.of(context).textSecondary;
+  Color get _textTertiary => CsColors.of(context).textTertiary;
 
   String _formatLabel(String value) =>
       {

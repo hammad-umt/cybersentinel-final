@@ -130,17 +130,28 @@ void main() {
         );
       });
 
-      test('$label: text fields keep their default border', () {
+      test('$label: text fields use semantic surface and focus colours', () {
         final cs = _csTheme(brightness);
-        final legacy = _legacyTheme(brightness);
-        expect(
-            cs.inputDecorationTheme.border, legacy.inputDecorationTheme.border);
+        final colors = cs.extension<CsColors>()!;
+
+        expect(cs.inputDecorationTheme.filled, isTrue);
+        expect(cs.inputDecorationTheme.fillColor, colors.backgroundPrimary);
         expect(
           cs.inputDecorationTheme.enabledBorder,
-          legacy.inputDecorationTheme.enabledBorder,
+          isA<OutlineInputBorder>().having(
+            (border) => border.borderSide.color,
+            'enabled border color',
+            colors.border,
+          ),
         );
         expect(
-            cs.inputDecorationTheme.filled, legacy.inputDecorationTheme.filled);
+          cs.inputDecorationTheme.focusedBorder,
+          isA<OutlineInputBorder>().having(
+            (border) => border.borderSide.color,
+            'focused border color',
+            colors.focusRing,
+          ),
+        );
       });
 
       test('$label: overlays and chrome keep Material defaults', () {

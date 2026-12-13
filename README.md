@@ -1,5 +1,9 @@
 # CyberSentinel
 
+For a step-by-step Windows setup covering the Flutter client, FastAPI service,
+Supabase configuration, live capture, and troubleshooting, see
+[RUNNING_GUIDE.md](RUNNING_GUIDE.md).
+
 CyberSentinel is a Flutter security operations workspace for monitoring local
 network activity and responding to threats. It combines authenticated
 Supabase workflows with a local FastAPI analysis service that handles packet

@@ -85,3 +85,14 @@ class CaptureCapabilityService:
         if success:
             self.refresh_capabilities()
         return success
+
+
+_shared_capture_capability_service = None
+
+
+def get_capture_capability_service() -> CaptureCapabilityService:
+    """Return the process-wide capability cache used by setup and capture."""
+    global _shared_capture_capability_service
+    if _shared_capture_capability_service is None:
+        _shared_capture_capability_service = CaptureCapabilityService()
+    return _shared_capture_capability_service

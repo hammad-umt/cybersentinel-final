@@ -22,6 +22,18 @@ async def test_live_readiness_requires_consumer_and_subprocess():
 
 
 @pytest.mark.asyncio
+async def test_live_readiness_timeout_identifies_tshark_startup():
+    service = CaptureService()
+    service._consumer_ready = asyncio.Event()
+    service._subprocess_ready = asyncio.Event()
+    service._consumer_ready.set()
+    service._interface = r"\Device\NPF_test"
+
+    with pytest.raises(RuntimeError, match="Timed out waiting .* TShark subprocess"):
+        await service._wait_until_live_ready(timeout=0.01)
+
+
+@pytest.mark.asyncio
 async def test_malformed_packet_does_not_stop_consumer():
     service = CaptureService()
     service._queue = asyncio.Queue()

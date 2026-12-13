@@ -46,11 +46,14 @@ executed without a coordinated compatible deployment and schema review.
 
 ## Environment
 
-Copy the template:
+Copy the checked-in template and replace its placeholders:
 
 ```bash
 cp .env.example .env
 ```
+
+In Windows PowerShell, use `Copy-Item .\.env.example .\.env`. Optional
+provider API keys can remain blank.
 
 Configure these environment-variable names locally:
 

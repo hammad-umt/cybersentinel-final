@@ -76,6 +76,7 @@ class CaptureCapabilityResult(BaseModel):
 
     npcap_detected: bool = False
     npcap_version: Optional[str] = None
+    npcap_admin_only: bool = False
 
     chmodbpf_detected: bool = False
     bpf_devices_detected: bool = False

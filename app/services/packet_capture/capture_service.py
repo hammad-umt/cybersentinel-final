@@ -277,13 +277,36 @@ class CaptureService:
 
         self._state = CaptureState.STARTING
         try:
-            from app.services.capture_capability_service import CaptureCapabilityService
-            cap_service = CaptureCapabilityService()
+            from app.services.capture_capability_service import get_capture_capability_service
+            cap_service = get_capture_capability_service()
             caps = cap_service.get_capabilities()
-            if not caps.capture_supported:
+            if not caps.tshark_found or not caps.dumpcap_found:
                 raise RuntimeError(
-                    "Missing capture capabilities (TShark, dumpcap, or permissions)."
+                    "Capture dependencies are missing: TShark and dumpcap are required."
                 )
+
+            if not caps.capture_supported:
+                platform_name = getattr(caps.platform, "value", caps.platform)
+                if platform_name != "windows":
+                    raise RuntimeError(
+                        "Capture permissions have not been verified. Run the capture probe first."
+                    )
+
+                probe_interface = interface or caps.recommended_interface
+                if not probe_interface:
+                    raise RuntimeError(
+                        "Windows found no capture interface to verify. Refresh interfaces and try again."
+                    )
+
+                caps = await asyncio.to_thread(
+                    cap_service.run_probe,
+                    probe_interface,
+                )
+                if not caps.capture_supported:
+                    detail = caps.remediation_message or (
+                        "Windows denied or could not verify Npcap access."
+                    )
+                    raise RuntimeError(f"Windows capture probe failed: {detail}")
 
             self._tshark_path = resolve_capture_executable(
                 "tshark", self._settings.TSHARK_EXECUTABLE
@@ -339,10 +362,21 @@ class CaptureService:
         """Wait until the consumer and a real PyShark subprocess are alive."""
         if not self._consumer_ready:
             raise RuntimeError("Packet consumer readiness was not initialized.")
-        await asyncio.wait_for(self._consumer_ready.wait(), timeout=timeout)
+        try:
+            await asyncio.wait_for(self._consumer_ready.wait(), timeout=timeout)
+        except TimeoutError as exc:
+            raise RuntimeError(
+                f"Timed out waiting {timeout:g}s for the packet consumer to start."
+            ) from exc
         if not self._subprocess_ready:
             raise RuntimeError("Capture subprocess readiness was not initialized.")
-        await asyncio.wait_for(self._subprocess_ready.wait(), timeout=timeout)
+        try:
+            await asyncio.wait_for(self._subprocess_ready.wait(), timeout=timeout)
+        except TimeoutError as exc:
+            raise RuntimeError(
+                f"Timed out waiting {timeout:g}s for the TShark subprocess"
+                f" on interface {self._interface!r} to start."
+            ) from exc
         if not self._thread or not self._thread.is_alive():
             raise RuntimeError("Capture consumer exited during startup.")
         logger.info("Capture subprocess and packet consumer are ready.")
@@ -492,6 +526,11 @@ class CaptureService:
 
     def _live_sniff_thread(self, interface: str, bpf_filter: str, loop: asyncio.AbstractEventLoop) -> None:
         """Background thread sniffing live packets from network interface."""
+        # PyShark creates and drives an asyncio subprocess in this worker
+        # thread. Python 3.12 no longer creates a default event loop for new
+        # threads, so install one explicitly before constructing LiveCapture.
+        capture_loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(capture_loop)
         import pyshark
         try:
             service = self
@@ -569,6 +608,8 @@ class CaptureService:
                 except Exception:
                     pass
                 self._active_capture = None
+            capture_loop.close()
+            asyncio.set_event_loop(None)
 
     def _pcap_replay_thread(self, file_path: str, loop: asyncio.AbstractEventLoop) -> None:
         """Background thread replaying packets from a PCAP file."""

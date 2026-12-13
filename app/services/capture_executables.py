@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import os
 import shutil
+import sys
 from typing import Optional
 
 
@@ -22,6 +23,24 @@ def candidate_locations(name: str, configured_path: Optional[str] = None) -> lis
     candidates: list[str] = []
     if configured_path:
         candidates.append(configured_path)
+
+    if sys.platform == "win32":
+        # Wireshark's default Windows installer location is not normally added
+        # to PATH. The API therefore needs to check it explicitly.
+        executable = name if name.lower().endswith(".exe") else f"{name}.exe"
+        install_roots = [
+            os.environ.get("ProgramW6432"),
+            os.environ.get("ProgramFiles"),
+            os.environ.get("ProgramFiles(x86)"),
+            r"C:\Program Files",
+            r"C:\Program Files (x86)",
+        ]
+        candidates.extend(
+            os.path.join(root, "Wireshark", executable)
+            for root in install_roots
+            if root
+        )
+
     candidates.extend([
         f"/opt/homebrew/bin/{name}",
         f"/usr/local/bin/{name}",
